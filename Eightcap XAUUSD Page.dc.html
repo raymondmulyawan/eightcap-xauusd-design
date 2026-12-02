@@ -20,31 +20,188 @@ body { margin:0; background:#E9E9E9; font-family:'Work Sans',system-ui,sans-seri
 a { color:#000; text-decoration:underline; text-underline-offset:2px; }
 a:hover { color:#694AFF; }
 * { box-sizing:border-box; }
+
+/* ================= Responsive layer =================
+   The design is authored at 1440px with inline styles, so every override
+   below uses !important. At 1440px and wider nothing here applies.
+   Breakpoints: <1440 fluid page, <1280 tablet (split layouts stack, 4-col
+   grids become 2), <768 mobile. */
+html { -webkit-text-size-adjust:100%; }
+img { max-width:100%; }
+
+/* Specs "show all" toggle: mobile only (see the <768 block) */
+.specs-toggle { display:none; }
+
+@media (max-width:1439px) {
+  .xs-page { width:100% !important; margin:0 auto !important; }
+}
+
+/* ---------- Tablet and below (<1280) ---------- */
+@media (max-width:1279px) {
+  .xs-header { padding:16px 32px !important; }
+  .xs-hero-inner { padding:28px 40px 40px !important; }
+  .xs-h1 { font-size:56px !important; }
+  .xs-hero-row { flex-direction:column !important; align-items:flex-start !important; gap:24px !important; }
+  .xs-price-grid { grid-template-columns:minmax(0,1fr) !important; padding:32px 40px 24px !important; }
+  .xs-price-note { padding:0 40px 32px !important; }
+
+  .xs-sec { padding:64px 40px !important; }
+  .xs-disc { padding-top:48px !important; padding-bottom:48px !important; }
+  .xs-sec h2 { font-size:40px !important; }
+  .xs-about, .xs-faq, .xs-learn { grid-template-columns:minmax(0,1fr) !important; gap:40px !important; }
+  .xs-drivers > div:last-child,
+  .xs-why > div:last-child { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .xs-why-head { flex-direction:column !important; align-items:flex-start !important; gap:24px !important; }
+
+  .xs-grey { padding:16px !important; }
+  .xs-ov-row { grid-template-columns:220px minmax(0,1fr) !important; }
+
+  /* Card rows become sideways-scrolling rails (about 2 cards visible) */
+  .xs-rail > div:last-child {
+    display:flex !important; overflow-x:auto; gap:16px !important;
+    scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px;
+  }
+  .xs-rail-cal > div:last-child { gap:12px !important; }
+  .xs-rail > div:last-child::-webkit-scrollbar { display:none; }
+  .xs-rail > div:last-child > div { flex:0 0 calc((100% - 16px) / 2.3) !important; scroll-snap-align:start; }
+  .xs-rail-cal > div:last-child > div { flex-basis:calc((100% - 24px) / 3.3) !important; }
+
+  .xs-marquee > div:nth-child(-n+2) { font-size:72px !important; }
+
+  .xs-footer { padding:48px 40px 56px !important; gap:64px !important; }
+  .xs-footer-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:40px 32px !important; }
+  .xs-footer-grid > div:first-child { grid-column:1 / -1; }
+}
+
+/* ---------- Mobile (<768) ---------- */
+@media (max-width:767px) {
+  /* Header: logo, Trade now, menu (search / language / login move into the menu later) */
+  .xs-header { padding:12px 20px !important; }
+  .xs-logo { height:30px !important; }
+  .xs-header-right { gap:12px !important; font-size:15px !important; }
+  .xs-hide-m { display:none !important; }
+  .xs-tradenow { padding:11px 14px !important; }
+  .xs-menu { margin-left:0 !important; }
+
+  /* Hero */
+  .xs-hero-inner { padding:20px 20px 32px !important; }
+  .xs-crumb { flex-wrap:wrap !important; gap:4px 10px !important; margin-bottom:28px !important; }
+  .xs-h1 { font-size:40px !important; }
+  .xs-lead { font-size:17px !important; }
+  .xs-hero-row { gap:20px !important; }
+  .xs-hero-row > div:last-child { flex-wrap:wrap !important; }
+
+  /* Live price + sentiment: panel sits below the chart */
+  .xs-price-grid { padding:24px 20px !important; gap:24px !important; }
+  .xs-price-grid > div:first-child > div:first-child { flex-wrap:wrap !important; row-gap:4px !important; }
+  .xs-price-grid > div:first-child > div:last-child { flex-wrap:wrap !important; }
+  .xs-price-num { font-size:32px !important; }
+  .xs-price-note { padding:0 20px 24px !important; }
+
+  /* Sections */
+  .xs-sec { padding:48px 20px !important; }
+  .xs-disc { padding-top:40px !important; padding-bottom:40px !important; }
+  .xs-sec h2 { font-size:32px !important; }
+  .xs-sec h3 { font-size:22px !important; }
+  .xs-cta-row { flex-wrap:wrap !important; }
+
+  /* 03 Specs: compact rows, extra rows behind a toggle */
+  .xs-specs { gap:24px !important; }
+  .spec-row { grid-template-columns:minmax(0,1fr) auto !important; gap:16px !important; padding:12px 0 !important; font-size:14px !important; }
+  .spec-row > span:last-child { text-align:right; max-width:55vw; }
+  .specs-list:not(.specs-open) .spec-extra { display:none !important; }
+  .specs-toggle {
+    display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    margin-top:16px; padding:14px 18px; background:#fff; color:#000; cursor:pointer;
+    border:1px solid #D9D9D9; border-radius:4px;
+    font:600 15px 'Work Sans',system-ui,sans-serif;
+  }
+  .specs-toggle::after {
+    content:""; width:7px; height:7px; margin-top:-3px;
+    border:solid #000; border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform 150ms ease;
+  }
+  .specs-toggle.is-open::after { margin-top:3px; transform:rotate(-135deg); }
+
+  /* 04 What is XAU/USD? */
+  .xs-about, .xs-faq, .xs-learn { gap:32px !important; }
+  .xs-about p, .xs-faq p, .xs-learn p { font-size:16px !important; }
+  .xs-facts { padding:4px 20px !important; }
+
+  /* 05 What moves the price: sideways-sliding cards */
+  .xs-drivers { gap:32px !important; }
+  .xs-drivers > div:first-child p { font-size:16px !important; }
+  .xs-drivers > div:last-child {
+    display:flex !important; overflow-x:auto; gap:12px !important;
+    margin:0 -20px; padding:0 20px 8px; scroll-padding:0 20px;
+    scroll-snap-type:x mandatory; scrollbar-width:none;
+  }
+  .xs-drivers > div:last-child::-webkit-scrollbar { display:none; }
+  .xs-drivers > div:last-child > div { flex:0 0 78% !important; scroll-snap-align:start; padding:22px !important; }
+
+  /* 06 Why trade: two-by-two cards */
+  .xs-why { gap:32px !important; }
+  .xs-why-head p { font-size:16px !important; }
+  .xs-why > div:last-child { gap:12px !important; }
+  .xs-why > div:last-child > div { min-height:0 !important; padding:20px 16px 22px !important; gap:8px !important; }
+  .xs-why > div:last-child > div > span:first-child { width:44px !important; height:44px !important; margin-bottom:8px !important; font-size:16px !important; }
+  .xs-why > div:last-child > div > div:nth-child(2) { font-size:32px !important; }
+  .xs-why > div:last-child > div > div:nth-child(3) { font-size:16px !important; }
+  .xs-why > div:last-child > div > p { font-size:14px !important; }
+
+  /* 07-13 Market data tool: same blocks, fitted to the screen */
+  .xs-grey { padding:12px !important; gap:16px !important; }
+  .xs-grey > div:nth-child(1) { padding:16px !important; }
+  .xs-grey > div:nth-child(2) { padding:8px !important; }
+  .xs-grey > div:nth-child(1) [style*="font-size:11px"] { text-align:center; }
+  .xs-overview > div:last-child { padding:4px 16px !important; }
+  .xs-ov-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:12px !important; }
+  .xs-summary > div:last-child { grid-template-columns:minmax(0,1fr) !important; }
+  .xs-rail > div:last-child { gap:12px !important; margin:0 -12px; padding:0 12px 4px; scroll-padding:0 12px; }
+  .xs-rail > div:last-child > div { flex-basis:78% !important; }
+  .xs-rail-cal > div:last-child > div { flex-basis:64% !important; }
+
+  /* 14 FAQ */
+  .xs-faq [style*="font-size:20px"] { font-size:17px !important; }
+
+  /* 16 Disclaimer */
+  .xs-disc h3 { font-size:22px !important; }
+
+  /* 17 Marquee */
+  .xs-marquee { padding:16px 0 32px !important; }
+  .xs-marquee > div:nth-child(-n+2) { font-size:56px !important; }
+  .xs-marquee > div:nth-child(1) { margin-left:-60px !important; }
+  .xs-marquee > div:nth-child(2) { margin-left:-20px !important; }
+
+  /* 18 Footer: two columns, company text full width */
+  .xs-footer { padding:40px 20px 48px !important; gap:48px !important; }
+  .xs-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:32px 24px !important; }
+  .xs-footer [style*="font-size:17px"] { font-size:16px !important; }
+}
 </style>
 </helmet>
 
-<div data-screen-label="XAU/USD page" style="width:1440px; margin:48px auto; background:#fff; display:flex; flex-direction:column;">
+<div data-screen-label="XAU/USD page" class="xs-page" style="width:1440px; margin:48px auto; background:#fff; display:flex; flex-direction:column;">
 
   <!-- Nav + hero (new H1) -->
-  <div data-screen-label="00 Header" style="background:#fff; border-bottom:3px solid #D5F1E1; display:flex; align-items:center; justify-content:space-between; padding:20px 48px;">
-    <img src="assets/eightcap-logo.png" alt="Eightcap" style="height:44px; width:auto; display:block;">
-    <div style="display:flex; align-items:center; gap:24px; font-size:17px; font-weight:500;">
-      <span style="font-size:20px;" aria-label="Search">⌕</span>
-      <span style="display:flex; align-items:center; gap:6px;">◎ EN ⌄</span>
+  <div data-screen-label="00 Header" class="xs-header" style="background:#fff; border-bottom:3px solid #D5F1E1; display:flex; align-items:center; justify-content:space-between; padding:20px 48px;">
+    <img src="assets/eightcap-logo.png" alt="Eightcap" class="xs-logo" style="height:44px; width:auto; display:block;">
+    <div class="xs-header-right" style="display:flex; align-items:center; gap:24px; font-size:17px; font-weight:500;">
+      <span class="xs-hide-m" style="font-size:20px;" aria-label="Search">⌕</span>
+      <span class="xs-hide-m" style="display:flex; align-items:center; gap:6px;">◎ EN ⌄</span>
       <div style="display:flex; gap:10px;">
-        <span style="padding:14px 18px; background:#EBEBEB; border-radius:4px; font-weight:600;">Login</span>
-        <span style="padding:14px 18px; background:#694AFF; color:#fff; border-radius:4px; font-weight:600;">Trade now</span>
+        <span class="xs-hide-m" style="padding:14px 18px; background:#EBEBEB; border-radius:4px; font-weight:600;">Login</span>
+        <span class="xs-tradenow" style="padding:14px 18px; background:#694AFF; color:#fff; border-radius:4px; font-weight:600;">Trade now</span>
       </div>
-      <span style="display:flex; flex-direction:column; gap:5px; margin-left:16px;" aria-label="Menu"><span style="width:22px; height:2px; background:#000;"></span><span style="width:22px; height:2px; background:#000;"></span></span>
+      <span class="xs-menu" style="display:flex; flex-direction:column; gap:5px; margin-left:16px;" aria-label="Menu"><span style="width:22px; height:2px; background:#000;"></span><span style="width:22px; height:2px; background:#000;"></span></span>
     </div>
   </div>
-  <div data-screen-label="01 Hero" style="background:#D5F1E1;">
-    <div style="padding:28px 80px 48px;">
-      <div style="display:flex; gap:10px; font-size:13px; font-weight:500; color:#1E3A2A; margin-bottom:48px;"><span>Home</span><span>/</span><span>Markets</span><span>/</span><span>Commodities</span><span>/</span><span style="color:#4E6B5A;">XAU/USD</span></div>
-      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:32px;">
+  <div data-screen-label="01 Hero" class="xs-hero" style="background:#D5F1E1;">
+    <div class="xs-hero-inner" style="padding:28px 80px 48px;">
+      <div class="xs-crumb" style="display:flex; gap:10px; font-size:13px; font-weight:500; color:#1E3A2A; margin-bottom:48px;"><span>Home</span><span>/</span><span>Markets</span><span>/</span><span>Commodities</span><span>/</span><span style="color:#4E6B5A;">XAU/USD</span></div>
+      <div class="xs-hero-row" style="display:flex; align-items:flex-end; justify-content:space-between; gap:32px;">
         <div style="display:flex; flex-direction:column; gap:16px;">
-          <h1 style="margin:0; font-size:72px; font-weight:700; letter-spacing:-0.045em; line-height:0.95;">XAU/USD live price and chart</h1>
-          <p style="margin:0; font-size:19px; line-height:1.55; max-width:700px; text-wrap:pretty;">Track the XAUUSD price in real time and trade gold against the US dollar as a CFD. Go long or short from 0.01 lots, with spreads from 1.2 pips and no commission, on TradingView, MT4, MT5 and TradeLocker.</p>
+          <h1 class="xs-h1" style="margin:0; font-size:72px; font-weight:700; letter-spacing:-0.045em; line-height:0.95;">XAU/USD live price and chart</h1>
+          <p class="xs-lead" style="margin:0; font-size:19px; line-height:1.55; max-width:700px; text-wrap:pretty;">Track the XAUUSD price in real time and trade gold against the US dollar as a CFD. Go long or short from 0.01 lots, with spreads from 1.2 pips and no commission, on TradingView, MT4, MT5 and TradeLocker.</p>
         </div>
         <div style="display:flex; gap:8px; font-size:13px; font-weight:600;"><span style="padding:6px 12px; background:#fff; border-radius:999px;">Commodity CFD</span><span style="padding:6px 12px; background:#fff; border-radius:999px;">Metals</span></div>
       </div>
@@ -52,10 +209,10 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- 1a chart + trade panel -->
-  <div data-screen-label="02 Live price + sentiment" style="display:flex; flex-direction:column;">
-    <div style="display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:32px; padding:40px 80px 24px;">
+  <div data-screen-label="02 Live price + sentiment" class="xs-price" style="display:flex; flex-direction:column;">
+    <div class="xs-price-grid" style="display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:32px; padding:40px 80px 24px;">
       <div style="display:flex; flex-direction:column; gap:16px;">
-        <div style="display:flex; align-items:baseline; gap:14px;"><span style="font-size:40px; font-weight:700; letter-spacing:-0.03em;">4,070.59</span><span style="font-size:16px; font-weight:600;">USD</span><span style="font-size:16px; font-weight:600; color:#B42318;">−17.68 (−0.43%)</span></div>
+        <div style="display:flex; align-items:baseline; gap:14px;"><span class="xs-price-num" style="font-size:40px; font-weight:700; letter-spacing:-0.03em;">4,070.59</span><span style="font-size:16px; font-weight:600;">USD</span><span style="font-size:16px; font-weight:600; color:#B42318;">−17.68 (−0.43%)</span></div>
         <img src="assets/xau-tv-chart.png" alt="XAUUSD live chart on TradingView" style="width:100%; height:auto; display:block; border:1px solid #E3E3E3; border-radius:4px;">
         <div style="display:flex; gap:8px; font-size:13px; font-weight:600;">
           <sc-for list="{{ tfs }}" as="t" hint-placeholder-count="6"><span style="padding:8px 12px; background:{{ t.bg }}; color:{{ t.fg }}; border-radius:4px; cursor:pointer;" onClick="{{ t.pick }}">{{ t.l }}</span></sc-for>
@@ -80,28 +237,29 @@ a:hover { color:#694AFF; }
         </div>
       </div>
     </div>
-    <p style="margin:0; padding:0 80px 32px; font-size:12px; line-height:1.5; color:#4A4A4A;">Prices are indicative. Sentiment reflects open Eightcap client positions, updated periodically, and is not a recommendation or indicator of future performance.</p>
+    <p class="xs-price-note" style="margin:0; padding:0 80px 32px; font-size:12px; line-height:1.5; color:#4A4A4A;">Prices are indicative. Sentiment reflects open Eightcap client positions, updated periodically, and is not a recommendation or indicator of future performance.</p>
   </div>
 
   <!-- More about XAUUSD (existing) -->
-  <div data-screen-label="03 More about XAUUSD" style="padding:72px 80px; display:flex; flex-direction:column; align-items:center; gap:40px;">
+  <div data-screen-label="03 More about XAUUSD" class="xs-sec xs-specs" style="padding:72px 80px; display:flex; flex-direction:column; align-items:center; gap:40px;">
     <h2 style="margin:0; font-size:48px; font-weight:700; letter-spacing:-0.045em; line-height:1;">More about XAUUSD</h2>
-    <div style="width:100%; max-width:1000px; display:flex; flex-direction:column;">
+    <div class="{{ specsRoot }}" style="width:100%; max-width:1000px; display:flex; flex-direction:column;">
       <sc-for list="{{ specs }}" as="s" hint-placeholder-count="18">
-        <div style="display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; padding:14px 0; border-bottom:1px solid #E3E3E3; font-size:15px;"><span>{{ s.k }}</span><span style="font-weight:500;">{{ s.v }}</span></div>
+        <div class="spec-row {{ s.cls }}" style="display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; padding:14px 0; border-bottom:1px solid #E3E3E3; font-size:15px;"><span>{{ s.k }}</span><span style="font-weight:500;">{{ s.v }}</span></div>
       </sc-for>
+      <button type="button" class="specs-toggle {{ specsBtnCls }}" onClick="{{ specsToggle }}" aria-expanded="{{ specsExpanded }}">{{ specsLabel }}</button>
     </div>
   </div>
 
   <!-- What is XAU/USD? -->
-  <div data-screen-label="04 What is XAU/USD" style="padding:88px 80px; display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:80px; border-top:1px solid #EBEBEB;">
+  <div data-screen-label="04 What is XAU/USD" class="xs-sec xs-about" style="padding:88px 80px; display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:80px; border-top:1px solid #EBEBEB;">
     <div style="display:flex; flex-direction:column; gap:20px;">
       <h2 style="margin:0; font-size:48px; font-weight:700; letter-spacing:-0.045em; line-height:1;">What is XAU/USD?</h2>
       <p style="margin:0; font-size:18px; line-height:1.65; text-wrap:pretty;">XAU/USD is the price of one troy ounce of gold quoted in US dollars. "XAU" is the ISO code for gold, so when the XAUUSD price reads 4,070, one ounce costs US$4,070.</p>
       <p style="margin:0; font-size:18px; line-height:1.65; text-wrap:pretty;">Gold CFD trading lets you speculate on that price in either direction without buying or storing physical bullion. Go long if you think gold will rise, or short if you expect it to fall, and use the XAUUSD live chart above to plan your entries and exits.</p>
-      <div style="display:flex; gap:12px; margin-top:8px;"><span style="padding:14px 22px; background:#694AFF; color:#fff; border-radius:4px; font-size:16px; font-weight:600;">Trade XAU/USD</span><span style="padding:14px 22px; background:#EBEBEB; border-radius:4px; font-size:16px; font-weight:500;">Read gold news</span></div>
+      <div class="xs-cta-row" style="display:flex; gap:12px; margin-top:8px;"><span style="padding:14px 22px; background:#694AFF; color:#fff; border-radius:4px; font-size:16px; font-weight:600;">Trade XAU/USD</span><span style="padding:14px 22px; background:#EBEBEB; border-radius:4px; font-size:16px; font-weight:500;">Read gold news</span></div>
     </div>
-    <div style="background:#F6F6F6; border-radius:4px; padding:8px 28px;">
+    <div class="xs-facts" style="background:#F6F6F6; border-radius:4px; padding:8px 28px;">
       <sc-for list="{{ facts }}" as="f" hint-placeholder-count="6">
         <div style="display:flex; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid #DDDDDD; font-size:15px;"><span style="color:#4A4A4A;">{{ f.k }}</span><span style="font-weight:600; text-align:right;">{{ f.v }}</span></div>
       </sc-for>
@@ -110,7 +268,7 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- What moves the XAU/USD price? -->
-  <div data-screen-label="05 What moves XAU/USD" style="padding:88px 80px; display:flex; flex-direction:column; gap:48px; border-top:1px solid #EBEBEB;">
+  <div data-screen-label="05 What moves XAU/USD" class="xs-sec xs-drivers" style="padding:88px 80px; display:flex; flex-direction:column; gap:48px; border-top:1px solid #EBEBEB;">
     <div style="display:flex; flex-direction:column; gap:16px; max-width:820px;">
       <h2 style="margin:0; font-size:48px; font-weight:700; letter-spacing:-0.045em; line-height:1;">What moves the XAU/USD price?</h2>
       <p style="margin:0; font-size:18px; line-height:1.6;">Gold reacts to the dollar, interest rates and risk appetite. Knowing these drivers helps you read the XAUUSD price and the calendar events below.</p>
@@ -127,13 +285,13 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- Why trade XAU/USD with Eightcap? -->
-  <div data-screen-label="06 Why trade XAU/USD" style="padding:88px 80px; display:flex; flex-direction:column; gap:48px; border-top:1px solid #EBEBEB;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px;">
+  <div data-screen-label="06 Why trade XAU/USD" class="xs-sec xs-why" style="padding:88px 80px; display:flex; flex-direction:column; gap:48px; border-top:1px solid #EBEBEB;">
+    <div class="xs-why-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px;">
       <div style="display:flex; flex-direction:column; gap:16px; max-width:760px;">
         <h2 style="margin:0; font-size:56px; font-weight:700; letter-spacing:-0.045em; line-height:1;">Why trade XAU/USD with Eightcap?</h2>
         <p style="margin:0; font-size:18px; line-height:1.6;">Gold CFD trading with low costs, flexible sizing and the charts you already use.</p>
       </div>
-      <div style="display:flex; gap:12px;"><span style="padding:14px 22px; background:#694AFF; color:#fff; border-radius:4px; font-size:16px; font-weight:600;">Open an account</span><span style="padding:14px 22px; background:#EBEBEB; border-radius:4px; font-size:16px; font-weight:500;">Compare accounts</span></div>
+      <div class="xs-cta-row" style="display:flex; gap:12px;"><span style="padding:14px 22px; background:#694AFF; color:#fff; border-radius:4px; font-size:16px; font-weight:600;">Open an account</span><span style="padding:14px 22px; background:#EBEBEB; border-radius:4px; font-size:16px; font-weight:500;">Compare accounts</span></div>
     </div>
     <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px;">
       <sc-for list="{{ why }}" as="w" hint-placeholder-count="4">
@@ -148,12 +306,12 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- Existing data tool block -->
-  <div style="padding:72px 80px; display:flex; flex-direction:column; gap:20px; border-top:1px solid #EBEBEB;">
+  <div class="xs-sec xs-tool" style="padding:72px 80px; display:flex; flex-direction:column; gap:20px; border-top:1px solid #EBEBEB;">
     <div data-screen-label="07 AI-powered market data tool" style="display:flex; flex-direction:column; gap:12px;">
       <h2 style="margin:0; font-size:44px; font-weight:700; letter-spacing:-0.045em; line-height:1;">AI-powered market data tool</h2>
       <p style="margin:0; font-size:14px; color:#4A4A4A;">The performance of CFD trading on past global economic events is not a reliable indicator of future trading performance.</p>
     </div>
-    <div style="background:#F6F6F6; border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:24px;">
+    <div class="xs-grey" style="background:#F6F6F6; border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:24px;">
       <div style="background:#fff; border:1px solid #E3E3E3; border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:20px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
           <div style="display:flex; align-items:center; gap:12px;"><span style="width:36px; height:36px; border:1px solid #E0C46C; border-radius:6px; background:#FFF8E1; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#8A6A00;">Au</span><span style="font-size:22px; font-weight:700;">Gold</span></div>
@@ -172,16 +330,16 @@ a:hover { color:#694AFF; }
       </div>
       <div style="background:#fff; border:1px solid #E3E3E3; border-radius:8px; padding:16px; display:flex; justify-content:center;"><img src="assets/xau-ai-chart.png" alt="Gold AI sentiment and news volume chart" style="width:100%; max-width:1100px; height:auto; display:block;"></div>
 
-      <div data-screen-label="08 Overview" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+      <div data-screen-label="08 Overview" class="xs-overview" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
         <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Overview</h3>
         <div style="background:#fff; border:1px solid #E3E3E3; border-radius:8px; padding:8px 24px;">
           <sc-for list="{{ overview }}" as="o" hint-placeholder-count="10">
-            <div style="display:grid; grid-template-columns:320px minmax(0,1fr); gap:24px; padding:13px 0; border-bottom:1px solid #EFEFEF; font-size:14px;"><span style="color:#4A4A4A;">{{ o.k }}</span><span style="font-weight:500;">{{ o.v }}</span></div>
+            <div class="xs-ov-row" style="display:grid; grid-template-columns:320px minmax(0,1fr); gap:24px; padding:13px 0; border-bottom:1px solid #EFEFEF; font-size:14px;"><span style="color:#4A4A4A;">{{ o.k }}</span><span style="font-weight:500;">{{ o.v }}</span></div>
           </sc-for>
         </div>
       </div>
 
-      <div data-screen-label="09 Summary" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+      <div data-screen-label="09 Summary" class="xs-summary" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
         <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Summary</h3>
         <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;">
           <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
@@ -195,8 +353,8 @@ a:hover { color:#694AFF; }
         </div>
       </div>
 
-      <div data-screen-label="10 Latest news" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Latest News</h3><div style="display:flex; gap:8px;"><span style="width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid #D9D9D9; display:flex; align-items:center; justify-content:center;">‹</span><span style="width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid #D9D9D9; display:flex; align-items:center; justify-content:center;">›</span></div></div>
+      <div data-screen-label="10 Latest news" class="xs-rail" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Latest News</h3><div class="xs-hide-m" style="display:flex; gap:8px;"><span style="width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid #D9D9D9; display:flex; align-items:center; justify-content:center;">‹</span><span style="width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid #D9D9D9; display:flex; align-items:center; justify-content:center;">›</span></div></div>
         <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;">
           <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
             <div style="background:#fff; border:1px solid #E3E3E3; border-radius:8px; overflow:hidden; display:flex; flex-direction:column;">
@@ -207,7 +365,7 @@ a:hover { color:#694AFF; }
         </div>
       </div>
 
-      <div data-screen-label="11 Market companion" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+      <div data-screen-label="11 Market companion" class="xs-rail" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
         <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Market Companion</h3>
         <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;">
           <sc-for list="{{ companion }}" as="m" hint-placeholder-count="4">
@@ -219,7 +377,7 @@ a:hover { color:#694AFF; }
         </div>
       </div>
 
-      <div data-screen-label="12 Calendar events" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+      <div data-screen-label="12 Calendar events" class="xs-rail xs-rail-cal" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
         <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Calendar Events</h3>
         <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px;">
           <sc-for list="{{ calendar }}" as="c" hint-placeholder-count="5">
@@ -232,7 +390,7 @@ a:hover { color:#694AFF; }
         </div>
       </div>
 
-      <div data-screen-label="13 Associated assets" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
+      <div data-screen-label="13 Associated assets" class="xs-rail" style="display:flex; flex-direction:column; gap:16px; padding-top:16px;">
         <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Associated Assets</h3>
         <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;">
           <sc-for list="{{ assets }}" as="a" hint-placeholder-count="4">
@@ -250,7 +408,7 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- FAQ 4a -->
-  <div data-screen-label="14 FAQs" style="padding:88px 80px; display:grid; grid-template-columns:400px minmax(0,1fr); gap:80px; border-top:1px solid #EBEBEB;">
+  <div data-screen-label="14 FAQs" class="xs-sec xs-faq" style="padding:88px 80px; display:grid; grid-template-columns:400px minmax(0,1fr); gap:80px; border-top:1px solid #EBEBEB;">
     <div style="display:flex; flex-direction:column; gap:16px;">
       <h2 style="margin:0; font-size:56px; font-weight:700; letter-spacing:-0.045em; line-height:1;">XAU/USD FAQs</h2>
       <p style="margin:0; font-size:17px; line-height:1.6;">Quick answers on gold CFD trading with Eightcap.</p>
@@ -267,7 +425,7 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- Learn the tools (existing) -->
-  <div data-screen-label="15 Learn the tools" style="padding:72px 80px; display:grid; grid-template-columns:minmax(0,1fr) 560px; gap:64px; align-items:center; border-top:1px solid #EBEBEB;">
+  <div data-screen-label="15 Learn the tools" class="xs-sec xs-learn" style="padding:72px 80px; display:grid; grid-template-columns:minmax(0,1fr) 560px; gap:64px; align-items:center; border-top:1px solid #EBEBEB;">
     <div style="display:flex; flex-direction:column; gap:16px;">
       <span style="align-self:flex-start; font-size:12px; font-weight:600; padding:4px 10px; background:#D5F1E1; border-radius:4px;">Trader Toolkit</span>
       <h2 style="margin:0; font-size:48px; font-weight:700; letter-spacing:-0.045em; line-height:1;">Learn the tools of the trade</h2>
@@ -280,7 +438,7 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- Disclaimer (existing) -->
-  <div data-screen-label="16 Disclaimer" style="padding:56px 80px; display:flex; flex-direction:column; gap:12px; border-top:1px solid #EBEBEB;">
+  <div data-screen-label="16 Disclaimer" class="xs-sec xs-disc" style="padding:56px 80px; display:flex; flex-direction:column; gap:12px; border-top:1px solid #EBEBEB;">
     <h3 style="margin:0; font-size:28px; font-weight:700; letter-spacing:-0.02em;">Disclaimer</h3>
     <p style="margin:0; font-size:13px; line-height:1.6;">(1) International languages: Chinese, Thai, Vietnamese, Korean, German, Italian, Spanish, French</p>
     <p style="margin:0; font-size:13px; line-height:1.6;">(2) Spreads and Commissions refer to trading on a Raw Account. A Standard Account is also available with different trading conditions.</p>
@@ -292,14 +450,14 @@ a:hover { color:#694AFF; }
   </div>
 
   <!-- Marquee (existing) -->
-  <div data-screen-label="17 Trade now marquee" style="overflow:hidden; padding:24px 0 48px; display:flex; flex-direction:column; gap:0;">
+  <div data-screen-label="17 Trade now marquee" class="xs-marquee" style="overflow:hidden; padding:24px 0 48px; display:flex; flex-direction:column; gap:0;">
     <div style="white-space:nowrap; font-size:96px; font-weight:700; letter-spacing:-0.045em; line-height:1.05; margin-left:-180px;">Trade now Trade now Trade now Trade now Trade now</div>
     <div style="white-space:nowrap; font-size:96px; font-weight:700; letter-spacing:-0.045em; line-height:1.05; margin-left:-60px;">Trade now Trade now Trade now Trade now Trade now</div>
     <div style="display:flex; justify-content:center; padding-top:32px;"><span style="padding:16px 28px; background:#694AFF; color:#fff; border-radius:4px; font-size:17px; font-weight:600;">Start trading</span></div>
   </div>
 
-  <div data-screen-label="18 Footer" style="background:#000; color:#fff; padding:64px 64px 80px; display:flex; flex-direction:column; gap:120px;">
-    <div style="display:grid; grid-template-columns:480px repeat(4,minmax(0,1fr)); gap:64px;">
+  <div data-screen-label="18 Footer" class="xs-footer" style="background:#000; color:#fff; padding:64px 64px 80px; display:flex; flex-direction:column; gap:120px;">
+    <div class="xs-footer-grid" style="display:grid; grid-template-columns:480px repeat(4,minmax(0,1fr)); gap:64px;">
       <div style="display:flex; flex-direction:column; gap:16px;">
         <span style="font-size:17px; font-weight:500; color:#8A8A8A;">Company information</span>
         <p style="margin:0; font-size:17px; line-height:1.6;">Eightcap is a brand of Eightcap Pty Ltd (ABN 73 139 495 944) regulated by the Australian Securities and Investments Commission (AFSL 391441).</p>
@@ -318,7 +476,7 @@ a:hover { color:#694AFF; }
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;longPct&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:41,&quot;min&quot;:1,&quot;max&quot;:99,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Sentiment&quot;}}">
 class Component extends DCLogic {
-  state = { open: 0, tf: 3 };
+  state = { open: 0, tf: 3, specsOpen: false };
   renderVals() {
     const longPct = Math.max(1, Math.min(99, this.props.longPct ?? 41));
     const bias = longPct >= 50 ? 'long' : 'short';
@@ -343,7 +501,13 @@ class Component extends DCLogic {
         { k: 'Contract Size', v: '100' }, { k: 'Contract steps, Lots', v: '0.01' }, { k: 'Minimum contract size, Lots', v: '0.01' },
         { k: 'Maximum contract size, Lots', v: '30' }, { k: 'Eightcap Global Limited (SYC regulated): Leverage up to', v: '1:500' },
         { k: 'Trading platform', v: 'MT5, MT4, TradingView, TradeLocker' }, { k: 'Exchange', v: '—' }, { k: 'Instrument type', v: 'Commodities' }
-      ],
+      ].map((s, i) => ({ ...s, cls: i >= 6 ? 'spec-extra' : '' })),
+      // Mobile only: the first 6 spec rows show, the rest sit behind a toggle.
+      specsRoot: this.state.specsOpen ? 'specs-list specs-open' : 'specs-list',
+      specsExpanded: this.state.specsOpen ? 'true' : 'false',
+      specsBtnCls: this.state.specsOpen ? 'is-open' : '',
+      specsLabel: this.state.specsOpen ? 'Show fewer details' : 'Show all other details',
+      specsToggle: () => this.setState(s => ({ specsOpen: !s.specsOpen })),
       facts: [
         { k: 'Symbol', v: 'XAUUSD' }, { k: 'Quoted in', v: 'US dollars per troy ounce' }, { k: 'Contract size', v: '100 oz' },
         { k: 'Min. trade size', v: '0.01 lots' }, { k: 'Spread from', v: '1.2 pips' }, { k: 'Platforms', v: 'TradingView, MT4, MT5, TradeLocker' }
